@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>calculator</title>
+
+
+    <link rel="shortcut icon" href="https://cdn-icons-png.flaticon.com/512/1011/1011863.png" type="image/x-icon">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
+
+</head>
+
+<body>
+    <h1 class="text-danger">Calculator</h1>
+
+    <div class="container d-flex justify-content-center align-items-center">
+        <div class="row justify-content-center">
+            <div class="col-lg-2 col-md-3"></div>
+            <div class="col-4 mt-5">
+                <div class="bg-info p-3 rounded">
+                    <input id="result" type="text" class="form-control form-control-lg text-end" readonly>
+                </div>
+                <div class="row d-flex mt-3 bg-secondary rounded">
+                    <div class="col-3 p-2 d-flex justify-content-center align-items-center">
+                        <button onclick="deletedisplay()">ac</button>
+                    </div>
+                    <div class="col-3 p-2 d-flex justify-content-center align-items-center">
+                        <button onclick="cleardisplay()">c</button>
+                    </div>
+                    <div class="col-3 p-2 d-flex justify-content-center align-items-center">
+                        <button>x</button>
+                    </div>
+                    <div class="col-3 p-2 d-flex justify-content-center align-items-center">
+                        <button onclick="caldisplay('/')">/</button>
+                    </div>
+                    <div class="col-3 p-2 d-flex justify-content-center align-items-center">
+                        <button onclick="caldisplay('7')">7</button>
+                    </div>
+                    <div class="col-3 p-2 d-flex justify-content-center align-items-center">
+                        <button onclick="caldisplay('8')">8</button>
+                    </div>
+                    <div class="col-3 p-2 d-flex justify-content-center align-items-center">
+                        <button onclick="caldisplay('9')">9</button>
+                    </div>
+                    <div class="col-3 p-2 d-flex justify-content-center align-items-center">
+                        <button onclick="caldisplay('*')">*</button>
+                    </div>
+                    <div class="col-3 p-2 d-flex justify-content-center align-items-center">
+                        <button onclick="caldisplay('6')">6</button>
+                    </div>
+                    <div class="col-3 p-2 d-flex justify-content-center align-items-center">
+                        <button onclick="caldisplay('5')">5</button>
+                    </div>
+                    <div class="col-3 p-2 d-flex justify-content-center align-items-center">
+                        <button onclick="caldisplay('4')">4</button>
+                    </div>
+                    <div class="col-3 p-2 d-flex justify-content-center align-items-center">
+                        <button onclick="caldisplay('-')">-</button>
+                    </div>
+                    <div class="col-3 p-2 d-flex justify-content-center align-items-center">
+                        <button onclick="caldisplay('1')">1</button>
+                    </div>
+                    <div class="col-3 p-2 d-flex justify-content-center align-items-center">
+                        <button onclick="caldisplay('2')">2</button>
+                    </div>
+                    <div class="col-3 p-2 d-flex justify-content-center align-items-center">
+                        <button onclick="caldisplay('3')">3</button>
+                    </div>
+                    <div class="col-3 p-2 d-flex justify-content-center align-items-center">
+                        <button onclick="caldisplay('+')">+</button>
+                    </div>
+                    <div class="col-3 p-2 d-flex justify-content-center align-items-center">
+                        <button onclick="caldisplay('.')">.</button>
+                    </div>
+                    <div class="col-3 p-2 d-flex justify-content-center align-items-center">
+                        <button onclick="caldisplay('0')">0</button>
+                    </div>
+                    <div class="col-3 p-2 d-flex justify-content-center align-items-center">
+                        <button onclick="caldisplay('00')">00</button>
+                    </div>
+                    <div class="col-3 p-2 d-flex justify-content-center align-items-center">
+                        <button onclick="calculate()">=</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+</body>
+<script>
+    
+    //display content
+    const caldisplay = (content) => {
+        result.value += content
+    }
+    //clear
+    const cleardisplay = () => {
+        result.value = ""
+    }
+    //delete
+    const deletedisplay = () => {
+        result.value=result.value.slice(0,-1)
+    }
+    //calculate
+    const calculate=()=>{
+        try{
+           result.value=eval(result.value)
+        }
+        catch(e){
+            result.value=`error!!!`
+            console.log(e);
+            setTimeout(()=>{
+                result.value=""
+            },3000)
+        }
+    }
+</script>
+
+</html>

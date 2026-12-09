@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <h1 id="title">DOM - document object Model</h1>
+    <button onclick="changetitle">change heading</button>
+    <h2 id="wel">welcome to javascript</h2>
+    <button onclick="changetext">change</button>
+    <h3>welcome</h3>
+    <button onclick="alert('welcome to dom events!!!')">click me</button>
+    <button onclick="displayName()">Click for Name</button>
+    <h1 id="subtitle">Welcome to events</h1>
+    <p clas="message">Lorem ipsum dolor sit amet consectetur adipisicing elit. Eveniet maiores delectus sunt quia, reiciendis tempora laudantium sit suscipit cum deleniti quod quos earum dignissimos maxime velit possimus mollitia consequatur qui?</p>
+    <p class="message">qwerty</p>
+    <h4>we are learning javascript</h4>
+</body>
+<script>
+    let name="Luminar"
+    console.log(name);
+
+    // 1. using html tags : docuent.getElementByTagName("tag")
+    let tagresult= document.getElementsByTagName("h1")
+    console.log(tagresult);
+
+	// 2. using id : document.getElementById("id")
+    const getTitle = document.getElementById("title")
+    console.log(getTitle);
+    
+    // 3. using className : document.getElementByClassName("classname")
+    const getPara= document.getElementsByClassName("message")
+    console.log(getPara);
+    
+    // 4.document.querySelector("")
+    const getdata=document.querySelector(".message")
+    console.log(getdata);
+
+    // 5.document.querySelectorAll("#id, .classname, tag")
+    const getdata2=document.querySelectorAll(".message")
+    console.log(getdata2);
+
+    function changetext(){
+        document.getElementById("wel").innerHTML="welcome to DOM"
+    }
+    
+</script>
+<script src="prgm.js"></script></html>
